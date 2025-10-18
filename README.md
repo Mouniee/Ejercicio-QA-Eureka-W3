@@ -1,94 +1,106 @@
-# 🧪 Ejercicio QA Eureka W2
+# Programa Eureka: Sitio Web sobre Fundamentos de QA
 
-## 📘 Descripción general
+[![Tech Stack](https://skillicons.dev/icons?i=html,css,bootstrap)](https://skillicons.dev)
 
-El proyecto **Ejercicio-QA-Eureka-W2** corresponde a una práctica de *Quality Assurance (QA)* orientada al aprendizaje de conceptos fundamentales sobre **tipos de pruebas**, **rol del QA funcional y automatizador**, y la **elaboración de un plan de pruebas** dentro del ciclo de vida del software.  
-Fue desarrollado como un sitio web estático en **HTML5** utilizando **Bootstrap 5** para la maquetación y el diseño responsivo.
+Un sitio web estático y educativo, diseñado para introducir los conceptos fundamentales de Aseguramiento de la Calidad (QA) en el desarrollo de software. El sitio cubre temas teóricos clave y proporciona ejemplos prácticos de planificación de pruebas y evidencias de ejecución.
 
-El objetivo principal es reforzar los conocimientos teóricos de QA mediante una presentación visual clara y estructurada, aplicando buenas prácticas de organización de contenidos y estilo.
-
----
-
-## 🎯 Objetivos académicos
-
-- Comprender el rol del **QA** dentro del proceso de desarrollo de software.  
-- Diferenciar los **tipos de pruebas** y su propósito en el aseguramiento de la calidad.  
-- Identificar las diferencias entre un **QA funcional** y un **QA automatizador**.  
-- Elaborar un **plan de pruebas** básico que sirva como guía práctica para la validación del software.  
+[Imagen de la página de inicio del sitio web de Eureka QA]
 
 ---
 
-## 🧩 Estructura del proyecto
+## 📖 Tabla de Contenidos
 
-```
-Ejercicio-QA-Eureka-W1/
-│
-├── index.html              # Página principal del sitio
-├── semana2.html            # Sección de la semana 2: QA, tipos de pruebas y plan de pruebas
-├── style.css               # Hojas de estilo principales del sitio
-├── /img/                   # Carpeta de imágenes del sitio
-└── /assets/ (si aplica)    # Otros recursos multimedia o de diseño
-```
+* [Acerca del Proyecto](#acerca-del-proyecto)
+* [Temas Clave Cubiertos](#temas-clave-cubiertos)
+* [Tecnologías Utilizadas](#tecnologías-utilizadas)
+* [Estructura del Proyecto](#estructura-del-proyecto)
+* [Cómo Empezar](#cómo-empezar)
+* [Autora](#autora)
+* [Licencia](#licencia)
 
 ---
 
-## 🖥️ Tecnologías utilizadas
+## 🎯 Acerca del Proyecto
+
+Este proyecto sirve como un recurso práctico para aprender los fundamentos del Aseguramiento de la Calidad de software. Explica el rol de un profesional de QA, los diferentes tipos de pruebas, las habilidades requeridas y cómo abordar la validación de código.
+
+El sitio está construido como una web estática de múltiples páginas utilizando **HTML5** y estilizado con **Bootstrap 5** para una experiencia de usuario limpia y responsiva.
+
+---
+
+## ✨ Temas Clave Cubiertos
+
+El sitio web está estructurado en varias secciones educativas:
+
+* **Fundamentos de QA**:
+    * El rol y las responsabilidades clave de un profesional de QA.
+    * Habilidades técnicas y blandas esenciales para un ingeniero de QA.
+* **Java en el Desarrollo Web**:
+    * Una visión general de Java para aplicaciones web de backend, incluyendo sus ventajas y desventajas.
+* **Validación de Código**:
+    * Aspectos clave a considerar al revisar el código fuente, enfocándose en la mantenibilidad y la seguridad.
+    * Métodos comunes para validar código, incluyendo revisiones manuales, análisis estático (SAST) y pruebas automatizadas.
+* **Aplicación Práctica**:
+    * Una propuesta completa de plan de pruebas para una aplicación web.
+    * Ejemplos reales de evidencias de ejecución de pruebas de API y análisis de resultados.
+
+---
+
+## 🖥️ Tecnologías Utilizadas
 
 | Componente | Descripción |
-|-------------|-------------|
-| **HTML5** | Estructura del contenido web. |
-| **CSS3 / Bootstrap 5.3** | Maquetación responsiva, colores y tipografía. |
-| **Font Awesome 6** | Iconografía para el diseño visual. |
+| :--- | :--- |
+| **HTML5** | Utilizado para la estructura y el contenido de las páginas web. |
+| **CSS3 / Bootstrap 5** | Para el diseño responsivo, estilos y componentes. |
+| **Font Awesome** | Utilizado para la iconografía en todo el sitio. |
 
 ---
 
-## 🎨 Diseño y estilo
+## 📂 Estructura del Proyecto
 
-- Se utilizó una paleta basada en el **azul institucional (#003366)**, presente en la barra superior y encabezados.  
-- El diseño es **responsivo** y se adapta a distintos dispositivos.  
-- La página `semana2.html` incluye una tabla con estilo personalizado (`table-brand`) que conserva coherencia estética con la página principal.  
+El proyecto está organizado con una estructura de directorios limpia y escalable.
 
----
-
-## 🧠 Contenido académico
-
-### 🔹 Tipos de pruebas de software
-Explica las principales categorías: **unitarias**, **integración**, **sistema**, **aceptación**, **regresión**, y **usabilidad**.  
-> 📖 *Referencia:* Atlassian. (2024). *Tipos de pruebas de software: una guía completa.*  
-> https://www.atlassian.com/es/continuous-delivery/software-testing/types-of-software-testing  
-
-### 🔹 QA funcional vs automatizador
-Define los roles y responsabilidades de ambos perfiles dentro de un equipo de QA.  
-> 📖 *Referencia:* BrowserStack. (2024). *Manual Testing vs. Automation Testing — Key Differences.*  
-> https://www.browserstack.com/guide/manual-vs-automation-testing  
-
-### 🔹 Plan de pruebas
-Describe la estructura mínima de un plan de pruebas: objetivos, alcance, criterios de entrada y salida, casos de prueba y cronograma.  
-> 📖 *Referencia:* Guru99. (2024). *Test Plan Template with Explanation.*  
-> https://www.guru99.com/what-everybody-ought-to-know-about-test-planing.html  
+```
+/
+├── index.html
+├── pages/
+│   ├── p1.html
+│   ├── ...
+│   └── semana3.html
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   └── img/
+└── README.md
+```
 
 ---
 
-## ⚙️ Instrucciones de uso
+## 🚀 Cómo Empezar
 
-1. **Descarga o clona** el repositorio.  
-2. Abre el archivo `index.html` directamente en tu navegador.  
-3. Navega entre secciones utilizando los botones o enlaces de la barra superior.  
-4. La página **Semana 2** detalla los temas QA con estilo visual coherente.  
+Para ejecutar este proyecto localmente, simplemente sigue estos pasos:
 
-> 💡 No requiere servidor web ni dependencias externas, solo un navegador moderno (Chrome, Edge, Firefox o Safari).
+1.  Clona el repositorio en tu máquina local:
+    ```sh
+    git clone [https://URL-de-tu-repositorio.git](https://URL-de-tu-repositorio.git)
+    ```
+2.  Navega al directorio del proyecto:
+    ```sh
+    cd eureka-qa-website
+    ```
+3.  Abre el archivo `index.html` en tu navegador web preferido.
+
+> No se requiere un servidor web ni dependencias externas para visualizar el proyecto.
 
 ---
 
-## 👩‍💻 Autoría
+## 👩‍💻 Autora
 
-Proyecto elaborado con fines académicos para el curso *Eureka QA – Semana 1 y 2.*  
-Creado por **Mónica Huenuvil**.  
-Versión final: **Octubre 2025**
+* **Mónica Huenuvil** - *Trabajo Inicial y Contenido*
 
 ---
 
 ## 📄 Licencia
 
-Este proyecto se distribuye con fines educativos.  
-Puedes reutilizar o adaptar su contenido citando la fuente original.
+Este proyecto está destinado a fines educativos. Eres libre de reutilizar o adaptar su contenido, pero por favor proporciona atribución citando la fuente original.

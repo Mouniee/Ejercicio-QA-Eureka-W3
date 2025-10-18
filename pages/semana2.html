@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Semana 2 - Plan de Pruebas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg border-bottom navbar-light bg-white">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" href="../index.html">Programa Eureka | QA</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar" aria-expanded="false" aria-label="Alternar navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+            <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="../index.html">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="ref.html">Bibliografía</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <header class="mb-4">
+        <h1 class="h2"><strong>Plan de Pruebas: APIs de Gestión</strong></h1>
+    </header>
+
+    <section id="introduccion" class="mb-4">
+        <h2 class="h4"><strong>1. Introducción y Alcance</strong></h2>
+
+        <h3 class="h5 mt-3"><strong>1.1. Objetivo General</strong></h3>
+        <p>Validar la funcionalidad, fiabilidad y robustez de dos API REST desarrolladas con Spring Boot:</p>
+        <ul>
+            <li><strong>API Repo 1 (semana1):</strong> Gestiona las entidades "Especificaciones" y "Ofertas".</li>
+            <li><strong>API Repo 2 (solicitudes):</strong> Gestiona "Solicitudes" de empleo y sus "Documentos" asociados.</li>
+        </ul>
+
+        <h3 class="h5 mt-3"><strong>1.2. Alcance de las Pruebas (In-Scope)</strong></h3>
+        <p>Se probarán todas las funcionalidades expuestas a través de los endpoints definidos para cada API.</p>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-it-blue">
+                    <tr>
+                        <th>Repositorio</th>
+                        <th>Endpoints a Probar</th>
+                        <th>Operaciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Repo 1</strong></td>
+                        <td><code>/api/ofertas</code> <br> <code>/api/especificaciones</code></td>
+                        <td><code>GET</code>, <code>POST</code>, <code>DELETE</code> (para Especificaciones)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Repo 2</strong></td>
+                        <td><code>/api/v1/solicitudes</code> <br> <code>/api/v1/documentos</code></td>
+                        <td><code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code> (CRUD completo)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="h5 mt-3"><strong>1.3. Fuera de Alcance (Out-of-Scope)</strong></h3>
+        <ul>
+            <li><strong>Pruebas de Interfaz Gráfica (UI):</strong> No aplica para APIs de backend.</li>
+            <li><strong>Pruebas de Carga y Estrés a gran escala:</strong> No se realizarán simulaciones de miles de usuarios concurrentes.</li>
+            <li><strong>Pruebas de Penetración de Seguridad:</strong> No se incluye un análisis exhaustivo de vulnerabilidades.</li>
+        </ul>
+    </section>
+
+    <hr class="my-4">
+
+    <section id="estrategia" class="mb-4">
+        <h2 class="h4"><strong>2. Estrategia de Pruebas</strong></h2>
+        <p>La estrategia se centra en la API, verificando la lógica de negocio, el manejo de datos y la gestión de errores a través de peticiones HTTP.</p>
+
+        <h3 class="h5 mt-3"><strong>2.1. Niveles de Prueba</strong></h3>
+        <ul>
+            <li><strong>Pruebas de Integración:</strong> Se enfocan en la interacción entre la API y la base de datos MySQL, verificando que las operaciones (<code>POST</code>, <code>PUT</code>, <code>DELETE</code>) se reflejen correctamente.</li>
+            <li><strong>Pruebas de Sistema:</strong> Se prueba la API como un sistema completo, validando que las respuestas a las peticiones (códigos de estado, JSON) sean las correctas.</li>
+        </ul>
+
+        <h3 class="h5 mt-3"><strong>2.2. Tipos de Prueba</strong></h3>
+        <h4>Pruebas Funcionales</h4>
+        <p>Estas pruebas se realizarán con <strong>Postman</strong>.</p>
+        <ul>
+            <li><strong>Happy Path Testing:</strong> Comprobación de las operaciones CRUD (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) con datos válidos.</li>
+            <li><strong>Negative Testing & Error Handling:</strong> Comprobación de la respuesta del sistema ante datos inválidos, IDs inexistentes y violación de reglas de negocio. Se esperan códigos de estado <code>400 Bad Request</code> y <code>404 Not Found</code> según corresponda.</li>
+        </ul>
+        <h4>Pruebas No Funcionales (Básicas)</h4>
+        <ul>
+            <li><strong>Pruebas de Rendimiento:</strong> Medición de tiempos de respuesta de los endpoints <code>GET</code> para asegurar que se encuentran dentro de un umbral aceptable (ej. &lt; 1 segundo).</li>
+            <li><strong>Pruebas de Seguridad:</strong> Verificación de que la API no exponga información sensible y de que los accesos a recursos estén protegidos adecuadamente.</li>
+        </ul>
+    </section>
+
+    <hr class="my-4">
+
+    <section id="ambiente" class="mb-4">
+        <h2 class="h4"><strong>3. Ambiente de Pruebas</strong></h2>
+        <p>La configuración del ambiente de pruebas difiere para cada proyecto.</p>
+
+        <h3 class="h5 mt-3"><strong>3.1. Herramientas Comunes</strong></h3>
+        <ul>
+            <li><strong>Cliente API:</strong> Postman.</li>
+            <li><strong>Cliente de Base de Datos:</strong> DBeaver, MySQL Workbench o similar.</li>
+        </ul>
+
+        <h3 class="h5 mt-3"><strong>3.2. Configuración del Ambiente</strong></h3>
+        <ul>
+            <li><strong>Para Repo 1 (semana1):</strong>
+                <ol>
+                    <li><strong>Tecnología:</strong> Aplicación y base de datos containerizadas con Docker.</li>
+                    <li><strong>Ejecución:</strong> Construcción de la imagen de la aplicación y levantamiento de los contenedores correspondientes.</li>
+                    <li><strong>Endpoint Base:</strong> <code>http://localhost:8080</code> (o el puerto expuesto en Docker).</li>
+                </ol>
+            </li>
+            <li class="mt-2"><strong>Para Repo 2 (solicitudes):</strong>
+                <ol>
+                    <li><strong>Tecnología:</strong> Aplicación local con Maven y base de datos containerizada con Docker Compose.</li>
+                    <li><strong>Ejecución:</strong> Iniciar la base de datos con <code>docker-compose up -d</code> y la aplicación con <code>mvn spring-boot:run</code>.</li>
+                    <li><strong>Endpoint Base:</strong> <code>http://localhost:8080/api/v1/</code>.</li>
+                </ol>
+            </li>
+        </ul>
+    </section>
+
+    <hr class="my-4">
+
+    <section id="casos-de-prueba" class="mb-4">
+        <h2 class="h4"><strong>4. Casos de Prueba</strong></h2>
+        <p>A continuación se presenta un resumen de los casos de prueba a ejecutar y un ejemplo detallado.</p>
+
+        <h3 class="h5 mt-3"><strong>4.1. Matriz de Casos de Prueba (Resumen)</strong></h3>
+        <h4>API Repo 1: /api/especificaciones</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-it-blue">
+                    <tr>
+                        <th>ID Caso</th>
+                        <th>Título</th>
+                        <th>Pasos</th>
+                        <th>Resultado Esperado</th>
+                        <th>Tipo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TC-E01</td>
+                        <td>Crear una especificación con datos válidos</td>
+                        <td>1. Enviar <code>POST</code> con un JSON válido.</td>
+                        <td>Código <code>201 Created</code>. <br> El nuevo registro existe en la BBDD.</td>
+                        <td>Happy Path</td>
+                    </tr>
+                    <tr>
+                        <td>TC-E02</td>
+                        <td>Intentar crear una especificación sin un campo requerido</td>
+                        <td>1. Enviar <code>POST</code> con un JSON al que le falta un campo obligatorio.</td>
+                        <td>Código <code>400 Bad Request</code>. <br> Mensaje de error descriptivo.</td>
+                        <td>Negative</td>
+                    </tr>
+                    <tr>
+                        <td>TC-E03</td>
+                        <td>Eliminar una especificación existente</td>
+                        <td>1. Enviar <code>DELETE</code> a <code>/api/especificaciones/{id}</code> con un ID válido.</td>
+                        <td>Código <code>204 No Content</code>. <br> El registro ya no existe en la BBDD.</td>
+                        <td>Happy Path</td>
+                    </tr>
+                    <tr>
+                        <td>TC-E04</td>
+                        <td>Intentar obtener una especificación con ID inexistente</td>
+                        <td>1. Enviar <code>GET</code> a <code>/api/especificaciones/999</code> (ID no existe).</td>
+                        <td>Código <code>404 Not Found</code>.</td>
+                        <td>Negative</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h4 class="mt-4">API Repo 2: /api/v1/solicitudes</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-it-blue">
+                    <tr>
+                        <th>ID Caso</th>
+                        <th>Título</th>
+                        <th>Pasos</th>
+                        <th>Resultado Esperado</th>
+                        <th>Tipo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>TC-S01</td>
+                        <td>Actualizar una solicitud con datos válidos</td>
+                        <td>1. Enviar <code>PUT</code> a <code>/solicitudes/{id}</code> con un JSON válido.</td>
+                        <td>Código <code>200 OK</code>. <br> Los datos se actualizan correctamente en la BBDD.</td>
+                        <td>Happy Path</td>
+                    </tr>
+                    <tr>
+                        <td>TC-S02</td>
+                        <td>Obtener la lista completa de solicitudes</td>
+                        <td>1. Enviar <code>GET</code> a <code>/solicitudes</code>.</td>
+                        <td>Código <code>200 OK</code>. <br> El JSON de respuesta contiene un array de solicitudes.</td>
+                        <td>Happy Path</td>
+                    </tr>
+                    <tr>
+                        <td>TC-S03</td>
+                        <td>Poblar datos y verificar la inserción (opcional)</td>
+                        <td>1. Seguir los pasos del <code>README.md</code> para poblar las tablas. <br> 2. Hacer <code>GET</code> a <code>/solicitudes</code>.</td>
+                        <td>Código <code>200 OK</code> y la respuesta contiene los datos insertados.</td>
+                        <td>Funcional</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="h5 mt-4"><strong>4.2. Detalle de Caso de Prueba</strong></h3>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th style="width: 25%;">ID del Caso de Prueba</th>
+                        <td>TC-E01</td>
+                    </tr>
+                    <tr>
+                        <th>Proyecto</th>
+                        <td>API Repo 1 (semana1)</td>
+                    </tr>
+                    <tr>
+                        <th>Endpoint</th>
+                        <td><code>POST /api/especificaciones</code></td>
+                    </tr>
+                    <tr>
+                        <th>Título</th>
+                        <td>Crear una especificación con datos válidos.</td>
+                    </tr>
+                    <tr>
+                        <th>Resumen</th>
+                        <td>Verificar que se puede crear una nueva especificación enviando un cuerpo de solicitud con todos los campos requeridos y válidos.</td>
+                    </tr>
+                    <tr>
+                        <th>Precondiciones</th>
+                        <td>
+                            <ol class="mb-0">
+                                <li>El servicio de la API (Repo 1) está en ejecución y accesible.</li>
+                                <li>La base de datos MySQL está en línea y conectada.</li>
+                                <li>Se conoce el <code>id</code> de una <code>oferta</code> existente para la asociación (ej. <code>ofertaId: 1</code>).</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Pasos de Ejecución</th>
+                        <td>
+                            <ol class="mb-0">
+                                <li>Configurar una petición <code>POST</code> en Postman al endpoint <code>/api/especificaciones</code>.</li>
+                                <li>En <code>Headers</code>, añadir <code>Content-Type: application/json</code>.</li>
+                                <li>En <code>Body</code> (raw, JSON), insertar el siguiente payload: <code>{ "nombre": "Analista QA Jr", "descripcion": "Requiere 1 año de experiencia", "ofertaId": 1 }</code></li>
+                                <li>Enviar la petición.</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Resultados Esperados</th>
+                        <td>
+                            <ol class="mb-0">
+                                <li>El código de estado de la respuesta HTTP es <strong><code>201 Created</code></strong>.</li>
+                                <li>El cuerpo de la respuesta contiene el objeto de la especificación recién creada, incluyendo un <code>id</code> generado por el sistema.</li>
+                                <li><strong>Verificación en BBDD:</strong> Una consulta <code>SELECT * FROM especificaciones</code> muestra el nuevo registro con los datos enviados.</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Post-condiciones</th>
+                        <td>Un nuevo registro de "especificación" existe en la base de datos.</td>
+                    </tr>
+                    <tr>
+                        <th>Prioridad</th>
+                        <td>Alta</td>
+                    </tr>
+                    <tr>
+                        <th>Riesgo</th>
+                        <td>Alta</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <hr class="my-4">
+
+    <section id="gestion-defectos" class="mb-4">
+        <h2 class="h4"><strong>5. Gestión de Defectos</strong></h2>
+
+        <h3 class="h5 mt-3"><strong>5.1. Proceso de Reporte</strong></h3>
+        <p>Los defectos identificados durante la ejecución de las pruebas serán reportados y gestionados a través de una herramienta de seguimiento designada (ej. Jira, Trello).</p>
+
+        <h3 class="h5 mt-3"><strong>5.2. Estructura del Reporte de Defectos</strong></h3>
+        <p>Cada reporte deberá contener la siguiente información:</p>
+        <ul>
+            <li><strong>Título:</strong> Corto y descriptivo.</li>
+            <li><strong>Descripción:</strong> Detalle del problema y su impacto.</li>
+            <li><strong>Pasos para Reproducir:</strong> Lista numerada y clara para replicar el error.</li>
+            <li><strong>Resultado Actual:</strong> Comportamiento observado en la aplicación.</li>
+            <li><strong>Resultado Esperado:</strong> Comportamiento que la aplicación debería tener según los requisitos.</li>
+            <li><strong>Severidad/Prioridad:</strong> Clasificación del impacto y urgencia del defecto.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="py-3 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <small class="mb-2 mb-md-0">&copy; 2025 • Programa Eureka • QA</small>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>
